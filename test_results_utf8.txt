@@ -1,0 +1,43 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.11, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\1000589665\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\1000589665\Desktop\GymIA
+plugins: anyio-4.11.0
+collecting ... collected 34 items
+
+tests/test_schemas.py::TestVoteRequestEmail::test_email_valido PASSED    [  2%]
+tests/test_schemas.py::TestVoteRequestEmail::test_email_invalido_lanza_error PASSED [  5%]
+tests/test_schemas.py::TestVoteRequestEmail::test_email_vacio_lanza_error PASSED [  8%]
+tests/test_schemas.py::TestVoteRequestSesiones::test_sesion_valida_unica PASSED [ 11%]
+tests/test_schemas.py::TestVoteRequestSesiones::test_multiples_sesiones_validas PASSED [ 14%]
+tests/test_schemas.py::TestVoteRequestSesiones::test_todas_las_sesiones_permitidas PASSED [ 17%]
+tests/test_schemas.py::TestVoteRequestSesiones::test_sesion_invalida_lanza_error PASSED [ 20%]
+tests/test_schemas.py::TestVoteRequestSesiones::test_lista_vacia_lanza_error PASSED [ 23%]
+tests/test_schemas.py::TestVoteRequestSesiones::test_duplicados_se_eliminan_preservando_orden PASSED [ 26%]
+tests/test_schemas.py::TestVoteRequestSesiones::test_mezcla_validas_e_invalidas_lanza_error PASSED [ 29%]
+tests/test_schemas.py::TestVoteResponse::test_respuesta_por_defecto PASSED [ 32%]
+tests/test_schemas.py::TestVoteResponse::test_respuesta_personalizada PASSED [ 35%]
+tests/test_schemas.py::TestAllowedSessionIds::test_catalogo_no_vacio PASSED [ 38%]
+tests/test_schemas.py::TestAllowedSessionIds::test_sesiones_conocidas_en_catalogo PASSED [ 41%]
+tests/test_sheets.py::TestLoadServiceAccountInfo::test_carga_desde_archivo PASSED [ 44%]
+tests/test_sheets.py::TestLoadServiceAccountInfo::test_carga_desde_variable_de_entorno PASSED [ 47%]
+tests/test_sheets.py::TestLoadServiceAccountInfo::test_sin_credenciales_lanza_runtime_error PASSED [ 50%]
+tests/test_sheets.py::TestLoadServiceAccountInfo::test_carga_desde_secret_manager PASSED [ 52%]
+tests/test_sheets.py::TestAppendVoteRow::test_append_exitoso PASSED      [ 55%]
+tests/test_sheets.py::TestAppendVoteRow::test_sin_spreadsheet_id_lanza_error PASSED [ 58%]
+tests/test_sheets.py::TestAppendVoteRow::test_worksheet_por_defecto_es_hoja1 PASSED [ 61%]
+tests/test_sheets.py::TestAppendVoteRow::test_row_contiene_timestamp_iso PASSED [ 64%]
+tests/test_vote_endpoint.py::TestHealthEndpoint::test_health_ok PASSED   [ 67%]
+tests/test_vote_endpoint.py::TestVoteEndpoint::test_voto_exitoso PASSED  [ 70%]
+tests/test_vote_endpoint.py::TestVoteEndpoint::test_voto_con_una_sesion PASSED [ 73%]
+tests/test_vote_endpoint.py::TestVoteEndpoint::test_voto_con_todas_las_sesiones PASSED [ 76%]
+tests/test_vote_endpoint.py::TestVoteEndpoint::test_email_invalido_retorna_422 PASSED [ 79%]
+tests/test_vote_endpoint.py::TestVoteEndpoint::test_sesion_invalida_retorna_422 PASSED [ 82%]
+tests/test_vote_endpoint.py::TestVoteEndpoint::test_sesiones_vacias_retorna_422 PASSED [ 85%]
+tests/test_vote_endpoint.py::TestVoteEndpoint::test_cuerpo_vacio_retorna_422 PASSED [ 88%]
+tests/test_vote_endpoint.py::TestVoteEndpoint::test_falta_email_retorna_422 PASSED [ 91%]
+tests/test_vote_endpoint.py::TestVoteEndpoint::test_falta_sesiones_retorna_422 PASSED [ 94%]
+tests/test_vote_endpoint.py::TestVoteEndpoint::test_error_sheets_retorna_502 PASSED [ 97%]
+tests/test_vote_endpoint.py::TestVoteEndpoint::test_duplicados_en_sesiones_se_deduplican PASSED [100%]
+
+============================= 34 passed in 1.08s ==============================

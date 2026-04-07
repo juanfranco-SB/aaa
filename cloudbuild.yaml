@@ -1,0 +1,43 @@
+# Proyecto: ms-act-GymIA-landing
+# Cloud Run / Artifact Registry solo aceptan nombres en minúsculas → ms-act-gymia-landing
+steps:
+  - name: "gcr.io/cloud-builders/gcloud"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        echo "us-east1" > region.txt
+        echo "gymia-artifacts" > repo_artifact.txt
+        echo "ms-act-gymia-landing" > image_repo.txt
+        echo "ms-act-gymia-landing" > service_name.txt
+        echo "$(cat region.txt)-docker.pkg.dev/$PROJECT_ID/$(cat repo_artifact.txt)/$(cat image_repo.txt):latest" > image_name.txt
+
+  - name: "gcr.io/cloud-builders/docker"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        docker build -t "$(cat image_name.txt)" .
+        docker push "$(cat image_name.txt)"
+
+  - name: "gcr.io/cloud-builders/gcloud"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        gcloud run deploy "$(cat service_name.txt)" \
+          --image "$(cat image_name.txt)" \
+          --region "$(cat region.txt)" \
+          --platform managed \
+          --allow-unauthenticated \
+          --port 8080 \
+          --memory 2Gi \
+          --cpu 2 \
+          --timeout 900s \
+          --set-env-vars "APP_ENV=sbx,GOOGLE_CLOUD_PROJECT=$PROJECT_ID,SPREADSHEET_ID=1GjdR8mwfssf2aPf0_M2wqeNNiKnotHbOHvS_RVe4Zas,WORKSHEET_NAME=Hoja 1,CREDS_SECRET_RESOURCE=projects/535680474799/secrets/CREDS_SHEET/versions/latest" \
+          --labels proyecto=gymia
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+timeout: 1200s
